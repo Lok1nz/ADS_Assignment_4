@@ -1,0 +1,113 @@
+Assignment 4 - Graphs
+
+Task 1: Depth First Search from A
+
+Graph adjacency lists:
+A: C B D
+B: A C E G
+C: A B D
+D: C A
+E: G F B
+F: G E
+G: F B
+
+DFS uses the given adjacency order.
+
+Detailed trace:
+1. Start at A. Mark A as visited.
+2. From A go to C. Mark C as visited.
+3. From C, A is already visited, so go to B. Mark B as visited.
+4. From B, A and C are already visited, so go to E. Mark E as visited.
+5. From E go to G. Mark G as visited.
+6. From G go to F. Mark F as visited.
+7. From F, G and E are already visited. Return back.
+8. From G, B is already visited. Return back.
+9. From E, F and B are already visited. Return back.
+10. From B, G is already visited. Return back.
+11. From C go to D. Mark D as visited.
+12. From D, C and A are already visited. Return back.
+13. All vertices are visited.
+
+DFS order:
+A C B E G F D
+
+
+Task 2: Breadth First Search from A
+
+BFS uses the given adjacency order and a queue.
+
+Detailed trace:
+1. Start from A. Mark A and put it into the queue.
+   Queue: A
+
+2. Remove A from the queue. Visit its neighbours: C, B, D.
+   Mark C, B, D and add them to the queue.
+   Queue: C B D
+
+3. Remove C from the queue. Its neighbours A, B, D are already visited.
+   Queue: B D
+
+4. Remove B from the queue. A and C are already visited.
+   E and G are not visited, so add E and G.
+   Queue: D E G
+
+5. Remove D from the queue. Its neighbours C and A are already visited.
+   Queue: E G
+
+6. Remove E from the queue. G is already visited.
+   F is not visited, so add F.
+   B is already visited.
+   Queue: G F
+
+7. Remove G from the queue. F and B are already visited.
+   Queue: F
+
+8. Remove F from the queue. G and E are already visited.
+   Queue is empty.
+
+BFS order:
+A C B D E G F
+
+
+Task 4: Shortest path from Edinburgh to Dundee
+
+Road network edges:
+Edinburgh - Glasgow = 70
+Edinburgh - Stirling = 50
+Edinburgh - Perth = 100
+Glasgow - Stirling = 50
+Stirling - Perth = 40
+Perth - Dundee = 60
+
+Using Dijkstra's shortest path algorithm:
+
+Start from Edinburgh:
+Distance to Edinburgh = 0
+Distance to Glasgow = 70
+Distance to Stirling = 50
+Distance to Perth = 100
+Distance to Dundee = infinity
+
+Choose Stirling because it has the smallest distance: 50.
+From Stirling:
+Distance to Perth through Stirling = 50 + 40 = 90, which is better than 100.
+So, update Perth to 90.
+Distance to Glasgow through Stirling = 50 + 50 = 100, but Glasgow already has 70.
+So, do not update Glasgow.
+
+Choose Glasgow because it has distance 70.
+There is no better path from Glasgow.
+
+Choose Perth because it has distance 90.
+From Perth:
+Distance to Dundee through Perth = 90 + 60 = 150.
+So, update Dundee to 150.
+
+Choose Dundee because it has distance 150.
+We reached the destination.
+
+Shortest path:
+Edinburgh -> Stirling -> Perth -> Dundee
+
+Total distance:
+150
